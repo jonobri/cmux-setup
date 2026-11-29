@@ -34,6 +34,16 @@ The socket is a Unix socket, by default `~/.local/state/cmux/cmux.sock` (see `CM
 
 `cmux --id-format uuids --json tree` returns windows → workspaces → panes → surfaces, each surface with `id`, `title`, `type`, `here` (the terminal running the command) and `focused`. Without `--id-format uuids` the ids are short refs, not UUIDs.
 
+- The top level has `active` (the focused tab: `surface_id`, `workspace_id`, `pane_id`) and `caller` (the terminal that ran the command). From a process outside cmux, `caller` is null and no surface has `here: true`, so use `active` to find the tab on screen.
+- `focused: true` is set on the selected tab of every workspace, not only the one on screen.
+- Switching workspace (sidebar click, Cmd+1–9) emits `workspace.selected` but usually no `surface.focused`, so a recency list built only from `surface.focused` misses most switches.
+
+## Restart and agent sessions
+
+`cmux sessions list --json` reads the saved agent records (`~/.cmuxterm/*-hook-sessions.json`) and needs no socket. Each record has `surface_id`, `session_id`, `pid`, `agent_lifecycle`, `launch_arguments` and `cwd`.
+
+After a crash or forced quit, cmux restores the terminals but may not relaunch the Claude sessions in them. Their records report `stale_pid_blocks_restore_in_0_64_17: true`, and `cmux session restore --list` says there is nothing to restore. The sidebar's `data.workspaces()` still lists those agents as idle rather than `ended`, so they show as waiting on you. To bring one back, run `claude --resume <session_id>` with its launch arguments in its terminal, for example with `cmux send --workspace <ws> --surface <surface> -- "claude --resume … \n"`. To spot dead ones, check each record's `pid` with `kill -0`.
+
 ## Events
 
 `cmux events --name surface.focused --name workspace.selected --after 0 --no-ack --no-heartbeat` streams newline-delimited JSON.

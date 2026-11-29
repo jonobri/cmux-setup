@@ -297,7 +297,10 @@ final class Model {
             }
             lastError = nil
             var map: [String: Tab] = [:]
-            var currentID: String?
+            // `active` is the focused tab. `here` marks the caller's own
+            // terminal, which a helper outside cmux does not have, so it is
+            // only a fallback.
+            var currentID = (object["active"] as? [String: Any])?["surface_id"] as? String
             for window in windows {
                 for ws in (window["workspaces"] as? [[String: Any]]) ?? [] {
                     guard let wsID = ws["id"] as? String else { continue }
@@ -316,7 +319,7 @@ final class Model {
                                 kind: kind,
                                 color: colours[wsID]
                             )
-                            if isSelectedWorkspace, (s["here"] as? Bool) == true { currentID = id }
+                            if currentID == nil, isSelectedWorkspace, (s["here"] as? Bool) == true { currentID = id }
                         }
                     }
                 }

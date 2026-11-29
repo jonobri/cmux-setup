@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Switcher:** the tab you are on now moves to the top of the list when you change workspace through the sidebar or a shortcut. The helper read the tree's `here` flag, which marks the caller's own terminal and is never set for a process outside cmux, so only Cmd+G switches and in-workspace tab changes counted. It now reads the tree's top-level `active.surface_id`.
+
 ## 0.1.0, 2026-11-23
 
 First public release, tested on cmux 0.65.2 with Claude Code.
