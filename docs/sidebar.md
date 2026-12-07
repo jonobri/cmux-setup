@@ -20,6 +20,8 @@ Each row has three lines: the tab title, then a workspace tag (in the workspace'
 
 The usual workspace list. Each row has a colour bar, a dot for agent state (blue running, green waiting, amber waiting too long), the branch with `*` if dirty, the open PR, and task progress. Drag to reorder. The row text always starts at the same x, so the list stays aligned whatever the colours.
 
+You can't drag a tab from the tab bar onto this list to start a new workspace, or to move it into an existing one. The stock sidebar can, but cmux's custom sidebars can't receive drops at all ([manaflow-ai/cmux#76105](https://github.com/manaflow-ai/cmux/issues/76105)). Instead, right-click the tab in the tab bar, choose **Move Tab**, then **New Workspace in Current Window**. Or right-click inside the terminal and choose **Move Tab to New Workspace**. Either way the workspace must have at least two tabs: cmux won't move a workspace's only tab.
+
 ## Install
 
 ```sh

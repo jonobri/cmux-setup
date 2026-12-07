@@ -57,6 +57,12 @@ After a crash or forced quit, cmux restores the terminals but may not relaunch t
 
 In a sidebar's `data.workspaces()`, each workspace has `agents[]` and `tabs[]`. An agent has `status` (`working`, `needs_input`, `ended`, or idle), `panelId`, `surfaceId`, `sinceEpoch` or `lastActivityAt`, and `children[]` (subagents). **An agent's `panelId` is its terminal tab's `id`. Its `surfaceId` is not the tab's `surfaceId`.** Match on `panelId`, and focus the tab using the tab's own `surfaceId`.
 
+## What a custom sidebar can handle
+
+The sidebar runtime (`SidebarRuntime.js` in the app bundle) gives rows these handlers: `onTap`, `onDoubleTap`, a right-click menu, `onSubmit`/`onEdit`/`onCancel` on text fields, and `onMove`/`onDragChange` on a `Reorderable` list. `onMove` only reorders rows inside that list. There is no drop handler, so a tab dragged from the tab bar can't land on a custom sidebar. The stock sidebar handles that drop in native code, outside the runtime. The open request is [manaflow-ai/cmux#76105](https://github.com/manaflow-ai/cmux/issues/76105).
+
+The same move is available without dragging: `cmux tab-action --tab <ref> --action move-to-new-workspace` or `cmux move-tab-to-new-workspace`. Pass `--tab` explicitly: without it the command acts on the calling terminal's own tab (`$CMUX_TAB_ID`), not the tab on screen. Moving a workspace's only tab fails with `invalid_state: Tab cannot be moved to a new workspace because it is the only tab in its workspace`.
+
 ## Notification hook contract
 
 A hook receives JSON on stdin and must print JSON on stdout: a `notification` block (`title`, `subtitle`, `body`, `surfaceId`), an `agent` block for notifications from agent hooks (`kind`, `category`, `pending`, `isSubagent`), `context` (for example `cwd`) and `effects`. On any error, timeout or invalid JSON cmux falls back to the default banner and posts a failure alert, so a hook must always echo its input on failure.
