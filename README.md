@@ -6,7 +6,7 @@ This is an unofficial community project. It is not made by or affiliated with th
 
 |  Cmd+G switcher | Inbox sidebar |
 | --- | --- |
-| <img src="docs/images/switcher-hud.gif" width="420" alt="Pressing Cmd+G opens a list of eight recent tabs with coloured workspace tags, and each further press moves down it"> | <img src="docs/images/sidebar-inbox.png" width="300" alt="The Inbox sidebar with Next, Your turn, Running and Priority sections above a coloured workspace list"> |
+| <img src="docs/images/switcher-hud.gif" width="420" alt="Pressing Cmd+G opens a list of eight recent tabs with coloured workspace tags, and each further press moves down it"> | <img src="docs/images/sidebar-inbox.png" width="300" alt="The Inbox sidebar with an outlined Priority box above the Next, Your turn and Running sections and a coloured workspace list"> |
 
 The demos use invented workspace names. The switcher's `--demo` mode draws the first one, stepping down the list, without reading your tabs.
 
@@ -15,7 +15,7 @@ The demos use invented workspace names. The switcher's `--demo` mode draws the f
 | Piece | What it does | Docs |
 | --- | --- | --- |
 | [`switcher/`](switcher/) | Hold Cmd and tap G to see your last eight tabs (not workspaces), Arc and Dia style. Keep tapping G to move down the list, release Cmd to switch. Each row shows the workspace colour. | [docs/switcher.md](docs/switcher.md) |
-| [`sidebars/inbox.js`](sidebars/inbox.js) | A left sidebar that puts the agent session you should visit first at the top ("Next"), then the rest of "Your turn", what is running, long-parked sessions, and pinned tabs. Below that, your workspaces with their colours, branch and PR. | [docs/sidebar.md](docs/sidebar.md) |
+| [`sidebars/inbox.js`](sidebars/inbox.js) | A left sidebar with your pinned tabs in an outlined box at the top, then the agent session you should visit first ("Next"), the rest of "Your turn", what is running and long-parked sessions. Below that, your workspaces with their colours, branch and PR. | [docs/sidebar.md](docs/sidebar.md) |
 | [`hooks/enrich-notification.py`](hooks/enrich-notification.py) | Rewrites banners from "Claude Code — Claude is waiting for your input" to "api-server — turn complete", keeps the agent's detail, strips markdown, and restores the detail when cmux's idle reminder would overwrite it. | [docs/notifications.md](docs/notifications.md) |
 | [`examples/cmux.json`](examples/cmux.json) | A small config with the settings that help when you run many agents, each with a comment saying why. | |
 

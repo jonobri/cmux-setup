@@ -1,12 +1,13 @@
 // inbox: a left sidebar that answers "which terminal do I need to go to?".
-// It replaces the stock workspace list, so it has two halves:
-//   1. Inbox (top): "Next" (the longest-waiting session you are not already
-//      looking at), then "Your turn" (the rest), then which are running.
-//   2. Workspaces (below): the usual list, drag to reorder, each row showing
+// It replaces the stock workspace list, so it has three parts:
+//   1. Priority (top, outlined): the tabs you pinned.
+//   2. Inbox: "Next" (the longest-waiting session you are not already looking
+//      at), then "Your turn" (the rest), then which are running.
+//   3. Workspaces (below): the usual list, drag to reorder, each row showing
 //      branch, open PR and task progress, with a dot for agent state.
 //   cmux sidebar select inbox
 //
-// Priority section (between Parked and Workspaces): right-click any session row
+// Priority section: right-click any session row
 // and choose "Pin to Priority" to keep that exact tab one click away. Unpin the
 // same way. It uses cmux's native tab pin, so any tab can be pinned from the tab
 // bar too (right-click the tab), and pins persist across restarts.
@@ -181,11 +182,15 @@ const entries = computed(() => {
     });
     if (showParked()) for (const r of p.parked) out.push(r);
   }
-  const pri = priority();
-  out.push({ key: "h:priority", kind: "header", label: "Priority", color: PURPLE, count: pri.length });
-  for (const r of pri) out.push(r);
-  if (pri.length === 0) out.push({ key: "e:priority", kind: "empty", text: "Right-click a session to pin it here." });
   return out;
+});
+
+// The outlined box at the top: its header, then the pinned tabs.
+const priorityEntries = computed(() => {
+  const pri = priority();
+  const header = { key: "h:priority", kind: "header", label: "Priority", color: PURPLE, count: pri.length };
+  if (pri.length === 0) return [header, { key: "e:priority", kind: "empty", text: "Right-click a session to pin it here." }];
+  return [header, ...pri];
 });
 
 function jump(row) {
@@ -339,6 +344,14 @@ function pinRow(e) {
     .contextMenu([Button("Unpin from Priority", () => pinTab(r(), false))]);
 }
 
+function entryView(e) {
+  const kind = e().kind; // stable per key
+  if (kind === "header") return sectionHeader(e);
+  if (kind === "row") return sessionRow(e);
+  if (kind === "pin") return pinRow(e);
+  return plainRow(e); // "empty" and "more"
+}
+
 // ---- Workspaces -----------------------------------------------------------
 
 // Agent state for one workspace: how many sessions are running, how many are
@@ -426,16 +439,18 @@ sidebar(() =>
       }).font(10).monospaced().color("tertiary").lineLimit(1).fixedSize(),
     ]).paddingHorizontal(10),
 
-    ForEach(
-      { items: entries, key: (e) => e.key },
-      (e) => {
-        const kind = e().kind; // stable per key
-        if (kind === "header") return sectionHeader(e);
-        if (kind === "row") return sessionRow(e);
-        if (kind === "pin") return pinRow(e);
-        return plainRow(e); // "empty" and "more"
-      }
-    ),
+    // No horizontal padding on the box, so its text lines up with the sections
+    // below and only the outline differs.
+    VStack({ spacing: 8 }, [
+      ForEach({ items: priorityEntries, key: (e) => e.key }, entryView),
+    ])
+      .paddingVertical(4)
+      .frame({ maxWidth: "infinity" })
+      .cornerRadius(10)
+      .borderColor(PURPLE + "99")
+      .borderWidth(1),
+
+    ForEach({ items: entries, key: (e) => e.key }, entryView),
 
     Divider(),
     HStack({ spacing: 6 }, [

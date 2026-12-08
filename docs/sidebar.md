@@ -1,8 +1,12 @@
 # The Inbox sidebar
 
-A custom cmux sidebar that answers "which terminal do I need to go to?" without clicking through them. It replaces the stock workspace list in the left sidebar, so it has two halves.
+A custom cmux sidebar that answers "which terminal do I need to go to?" without clicking through them. It replaces the stock workspace list in the left sidebar, so it has three parts.
 
-## The Inbox (top)
+## Priority (top)
+
+An outlined box holding the tabs you pinned. Right-click any session row and choose "Pin to Priority". This uses cmux's own tab pin, so pins persist across restarts and you can pin from the tab bar too.
+
+## The Inbox
 
 Every live agent session is sorted into one of these.
 
@@ -12,7 +16,6 @@ Every live agent session is sorted into one of these.
 | **Your turn** | The other sessions waiting for you, longest wait first. Capped at six, with "+N more". |
 | **Running** | Sessions currently working, with elapsed time and a count of running subagents. |
 | **Parked 24h+** | Sessions untouched for 24 hours or more, so abandoned tabs do not bury live ones. Click the header to show or hide them. A session that needs your input is never parked. |
-| **Priority** | Tabs you pinned. Right-click any session row and choose "Pin to Priority". This uses cmux's own tab pin, so pins persist across restarts and you can pin from the tab bar too. |
 
 Each row has three lines: the tab title, then a workspace tag (in the workspace's colour) with the time waiting or running, then what you last asked, dimmed. The time turns amber after an hour waiting or 15 minutes running.
 

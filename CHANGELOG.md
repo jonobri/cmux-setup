@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Sidebar:** Priority now sits at the top, above Next, in an outlined box.
 - **Docs:** the sidebar and internals docs now say that tabs can't be dragged onto a custom sidebar (cmux#76105), and give the menu commands to use instead.
 - **Switcher:** the tab you are on now moves to the top of the list when you change workspace through the sidebar or a shortcut. The helper read the tree's `here` flag, which marks the caller's own terminal and is never set for a process outside cmux, so only Cmd+G switches and in-workspace tab changes counted. It now reads the tree's top-level `active.surface_id`.
 
